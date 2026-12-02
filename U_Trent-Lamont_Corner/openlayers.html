@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>tiles 2</title>
+<meta http-equiv="imagetoolbar" content="no"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style type="text/css">
+html, body { margin:0; padding: 0; height: 100%; width: 100%; }
+body { width:100%; height:100%; background: #ffffff; }
+#map { position: absolute; height: 100%; width: 100%; }
+#api-keys-info-panel {color: #946F00; background-color:#FFF7D6; border-radius:0.375rem; position:absolute; width:35rem;  top:3rem; left:50%; margin-left:-20rem; display:flex; align-items: center; justify-content: center; gap: 1rem;  padding:0 1.5rem; box-sizing: 'content-box;'}
+#api-keys-info-panel p {width:100%; font-size:1rem; }
+#api-keys-info-panel p a {color: #946F00; }
+#slider { position: absolute; top: 10px; right: 10px; }
+</style>
+<link rel="stylesheet" href="https://cdn.maptiler.com/ol/v6.12.0/ol.css" type="text/css">
+<script src="https://cdnjs.cloudflare.com/polyfill/v2/polyfill.min.js?features=requestAnimationFrame,Element.prototype.classList,URL,fetch,Function.prototype.bind,es5&flags=always,gated&unknown=polyfill" type="text/javascript"></script>
+<script src="https://cdn.maptiler.com/ol/v6.12.0/ol.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="map"></div>
+<div id='api-keys-info-panel' >
+  <svg width="2rem" height="2rem" viewBox="0 0 18 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M9 5.8675L14.6475 15.625H3.3525L9 5.8675ZM9 2.875L0.75 17.125H17.25L9 2.875Z" fill="#946F00"/>
+    <path d="M9.75 13.375H8.25V14.875H9.75V13.375Z" fill="#946F00"/>
+    <path d="M9.75 8.875H8.25V12.625H9.75V8.875Z" fill="#946F00"/>
+  </svg>
+  <p>Set your API key in the MapTiler Engine settings to display the map correctly.<br/>  Learn how in our <a target='_blank' href='https://docs.maptiler.com/guides/map-tiling-hosting/data-processing/output-preview/'>documentation</a>.
+  </p>
+  <input id="close-info-panel-btn" type="button" value="Close" />
+</div>
+<input id="slider" type="range" min="0" max="1" step="0.1" value="1" oninput="layer.setOpacity(parseFloat(this.value))">
+<script type="text/javascript">
+var mapExtent = ol.proj.transformExtent([-85.897538, 42.988144, -85.879195, 43.004989], 'EPSG:4326', 'EPSG:3857');
+var mapMinZoom = 13;
+var mapMaxZoom = 19;
+var layer = new ol.layer.Tile({
+  extent: mapExtent,
+  source: new ol.source.XYZ({
+    attributions: '<a href="https://www.maptiler.com/engine/">Rendered with MapTiler Engine</a>, non-commercial use only',
+    url: "{z}/{x}/{y}.png",
+    tilePixelRatio: 1.00000000,
+    minZoom: mapMinZoom,
+    maxZoom: mapMaxZoom,
+  })
+});
+var mapLayer = new ol.layer.Tile({
+  source: new ol.source.OSM(),
+});
+
+var map = new ol.Map({
+  target: 'map',
+  layers: [
+    mapLayer,
+    layer
+  ],
+  view: new ol.View({
+    center: ol.proj.fromLonLat([-85.888367, 42.996566]),
+    zoom: 14
+  })
+});
+</script>
+<script type="text/javascript">
+  var panelCloseBtn = document.getElementById('close-info-panel-btn');
+  panelCloseBtn.addEventListener("click", () => {document.getElementById("api-keys-info-panel").innerHTML = '';});
+</script>
+</body>
+</html>
